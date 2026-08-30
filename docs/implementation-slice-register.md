@@ -35,7 +35,7 @@ Present a coherent senior profile centred on full-stack and AI engineering, ente
 | ID | Slice | Status | Depends on | Outcome |
 | --- | --- | --- | --- | --- |
 | P00 | [Baseline audit and verification commands](slices/P00-baseline-audit-and-verification.md) | Implemented | None | Established working lint, type-check, build, and combined verification commands. |
-| P01 | Professional positioning and evidence boundary | Ready | None | Approve headline, summary, capability pillars, ownership wording, and confidentiality rules. |
+| P01 | [Professional positioning and evidence boundary](slices/P01-professional-positioning-and-evidence-boundary.md) | Implemented | None | Approved headline, summary, capability pillars, ownership wording, and confidentiality rules. |
 | P02 | Project inventory and publication classification | Ready | P01 | Classify projects by category, status, contribution, evidence, confidentiality, and priority. |
 | P03 | Portfolio asset inventory | Planned | P02 | Identify safe screenshots, logos, resume, social image, and missing assets. |
 

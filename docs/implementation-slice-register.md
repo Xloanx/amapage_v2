@@ -36,8 +36,8 @@ Present a coherent senior profile centred on full-stack and AI engineering, ente
 | --- | --- | --- | --- | --- |
 | P00 | [Baseline audit and verification commands](slices/P00-baseline-audit-and-verification.md) | Implemented | None | Established working lint, type-check, build, and combined verification commands. |
 | P01 | [Professional positioning and evidence boundary](slices/P01-professional-positioning-and-evidence-boundary.md) | Implemented | None | Approved headline, summary, capability pillars, ownership wording, and confidentiality rules. |
-| P02 | Project inventory and publication classification | Ready | P01 | Classify projects by category, status, contribution, evidence, confidentiality, and priority. |
-| P03 | Portfolio asset inventory | Planned | P02 | Identify safe screenshots, logos, resume, social image, and missing assets. |
+| P02 | [Project inventory and publication classification](slices/P02-project-inventory-and-publication-classification.md) | Implemented | P01 | Classified projects by category, status, contribution, evidence, confidentiality, and priority. |
+| P03 | Portfolio asset inventory | Ready | P02 | Identify safe screenshots, logos, resume, social image, and missing assets. |
 
 ## Phase 1 — Maintainable content architecture
 
@@ -189,15 +189,12 @@ The first meaningful release should include P00–P16, P22–P24, P26–P35 excl
 
 If detailed case studies or approved imagery are not ready, P17–P21 may follow as an enhancement release. The initial release must still contain four evidence-backed project cards with status and contribution labels.
 
-## Decisions required
+## Remaining decisions required
 
-1. Confirm the primary headline and short summary.
-2. Confirm project-specific ownership verbs: architected, built, led, co-developed, or contributed to.
-3. Confirm the four default featured projects.
-4. Confirm which enterprise projects and screenshots may be shown publicly.
-5. Decide whether the public phone number and WhatsApp link remain.
-6. Supply or approve the current downloadable resume.
-7. Supply approved credentials, certification dates, and measurable outcomes intended for publication.
+1. Confirm which enterprise screenshots may be shown publicly after the P03 asset inventory.
+2. Decide whether the public phone number and WhatsApp link remain.
+3. Supply or approve the current downloadable resume.
+4. Supply approved credentials, certification dates, and measurable outcomes intended for publication.
 
 ## Original next best slice
 

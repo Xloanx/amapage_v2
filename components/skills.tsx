@@ -1,53 +1,10 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { BrainCircuit, Code2, GraduationCap, Workflow } from "lucide-react";
+interface Skill { category: string; items: string[]; }
+const icons = [BrainCircuit, Code2, Workflow, GraduationCap];
 
-interface Skill {
-  category: string;
-  items: string[];
+export function Skills({ skills }: { skills: Skill[] }) {
+  return <section id="expertise" className="section border-b border-white/8"><div className="shell">
+    <div className="section-heading"><div><p className="eyebrow">Core expertise</p><h2>Where technology<br />meets transformation.</h2></div><p>I combine deep technical delivery with almost two decades of experience helping people and organisations adopt new capabilities.</p></div>
+    <div className="mt-16 grid border-l border-t border-white/10 md:grid-cols-2">{skills.map((skill, index) => { const Icon = icons[index] ?? BrainCircuit; return <article key={skill.category} className="group border-b border-r border-white/10 p-7 transition-colors hover:bg-white/[.025] md:p-10"><div className="flex items-start justify-between gap-5"><Icon className="size-7 text-[var(--gold)]" strokeWidth={1.4} /><span className="font-serif text-sm text-white/25">0{index + 1}</span></div><h3 className="mt-12 max-w-sm font-serif text-3xl leading-tight text-white">{skill.category}</h3><div className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-6 text-[var(--text-muted)]">{skill.items.map((item) => <span key={item}>{item}</span>)}</div></article>; })}</div>
+  </div></section>;
 }
-
-interface SkillsProps {
-  skills: Skill[];
-}
-
-export const Skills = ({ skills }: SkillsProps) => {
-  return (
-    <section className="py-20 px-6 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Technical Expertise
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive skill set spanning AI, full-stack development, automation, and training excellence
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skills.map((skill, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle className="text-xl text-primary">
-                  {skill.category}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {skill.items.map((item, itemIndex) => (
-                    <Badge 
-                      key={itemIndex} 
-                      variant="secondary"
-                      className="hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
-                    >
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};

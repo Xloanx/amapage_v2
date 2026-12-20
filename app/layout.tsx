@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Xloanx",
-  description: "Portfolio Page by Abiodun Odukaye",
+  title: "Abiodun Odukaye — AI Solutions Engineer",
+  description: "AI solutions engineer and senior training consultant building intelligent products and developing high-performing people.",
   keywords: [
     "Agentic AI",
     "LLM Integration",
@@ -87,9 +76,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         {children}
         <Toaster />
       </body>

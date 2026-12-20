@@ -1,36 +1,4 @@
-import { Card, CardContent } from "@/components/ui/card";
-
-interface AboutProps {
-  about: string;
+export function About({ about }: { about: string }) {
+  const paragraphs = about.split("\n\n").map((p) => p.trim()).filter(Boolean);
+  return <section id="about" className="section border-b border-white/8"><div className="shell grid gap-14 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">About</p><h2 className="mt-5 font-serif text-5xl leading-[1.05] tracking-tight text-white md:text-6xl">A career built at the intersection of people and possibility.</h2></div><div className="space-y-7 border-l border-[var(--gold)]/30 pl-7 md:pl-10">{paragraphs.map((paragraph) => <p key={paragraph.slice(0, 30)} className="text-lg leading-8 text-[var(--text-soft)]">{paragraph}</p>)}<div className="grid grid-cols-2 gap-5 pt-5 sm:grid-cols-3"><div><strong className="stat">12+</strong><span>Years in learning</span></div><div><strong className="stat">9+</strong><span>Years building software</span></div><div><strong className="stat">2</strong><span>Complementary disciplines</span></div></div></div></div></section>;
 }
-
-export const About = ({ about }: AboutProps) => {
-  const paragraphs = about.split('\n\n');
-  
-  return (
-    <section className="py-20 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            About Me
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Bridging the gap between human development and technological advancement
-          </p>
-        </div>
-        
-        <Card className="hover:shadow-lg transition-shadow duration-300">
-          <CardContent className="p-8 md:p-12">
-            <div className="space-y-6">
-              {paragraphs.map((paragraph, index) => (
-                <p key={index} className="text-lg leading-relaxed text-foreground/80 text-center">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </section>
-  );
-};

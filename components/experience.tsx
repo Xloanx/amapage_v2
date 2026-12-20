@@ -1,89 +1,9 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
+interface ExperienceItem { company: string; website: string; position: string; duration: string; type: string; tools: string[]; responsibilities: string[]; }
 
-interface ExperienceItem {
-  company: string;
-  website: string;
-  position: string;
-  duration: string;
-  type: string;
-  tools: string[];
-  responsibilities: string[];
+export function Experience({ experience }: { experience: ExperienceItem[] }) {
+  return <section id="experience" className="section border-b border-white/8"><div className="shell">
+    <div className="section-heading"><div><p className="eyebrow">Professional journey</p><h2>Two disciplines.<br />One clear vision.</h2></div><p>Building intelligent products while developing the people who turn ambitious strategy into practical outcomes.</p></div>
+    <div className="mt-16 border-t border-white/10">{experience.map((exp, index) => <article key={exp.company} className="grid gap-7 border-b border-white/10 py-10 lg:grid-cols-[90px_1.1fr_1fr] lg:py-14"><span className="font-serif text-sm text-[var(--gold)]">0{index + 1}</span><div><p className="text-sm uppercase tracking-[.16em] text-[var(--text-muted)]">{exp.duration} · {exp.type}</p><h3 className="mt-4 font-serif text-3xl leading-tight text-white md:text-4xl">{exp.position}</h3><a href={exp.website} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-base text-[var(--gold)] hover:text-white">{exp.company}<ExternalLink className="size-4" /></a><div className="mt-7 flex flex-wrap gap-2">{exp.tools.slice(0, 6).map((tool) => <span className="pill" key={tool}>{tool}</span>)}</div></div><ul className="space-y-4 text-[15px] leading-6 text-[var(--text-soft)]">{exp.responsibilities.slice(0, 4).map((item) => <li key={item} className="flex gap-4"><span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--gold)]" />{item}</li>)}</ul></article>)}</div>
+  </div></section>;
 }
-
-interface ExperienceProps {
-  experience: ExperienceItem[];
-}
-
-export const Experience = ({ experience }: ExperienceProps) => {
-  return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Professional Experience
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Proven track record in training development and AI solutions engineering
-          </p>
-        </div>
-        
-        <div className="space-y-8">
-          {experience.map((exp, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <div>
-                    <CardTitle className="text-2xl text-primary mb-2">
-                      {exp.position}
-                    </CardTitle>
-                    <div className="flex items-center gap-2 mb-2">
-                      <a 
-                        href={exp.website} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-lg font-semibold hover:text-primary transition-colors flex items-center gap-1"
-                      >
-                        {exp.company}
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-medium">{exp.duration}</p>
-                    <Badge variant="outline">{exp.type}</Badge>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div>
-                  <h4 className="font-semibold mb-3 text-primary">Key Technologies & Tools</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.tools.map((tool, toolIndex) => (
-                      <Badge key={toolIndex} variant="secondary">
-                        {tool}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold mb-3 text-primary">Roles & Responsibilities</h4>
-                  <ul className="space-y-2">
-                    {exp.responsibilities.map((responsibility, respIndex) => (
-                      <li key={respIndex} className="flex items-start gap-2">
-                        <span className="text-primary mt-1">•</span>
-                        <span className="text-foreground/80">{responsibility}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};

@@ -43,7 +43,7 @@ export interface PortfolioData {
 
 export const usePortfolioData = () => {
   const [data, setData] = useState<PortfolioData>(portfolioData);
-  const [loading, setLoading] = useState(false);
+  const loading = false;
 
   const updateData = (newData: PortfolioData) => {
     setData(newData);

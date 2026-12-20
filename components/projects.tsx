@@ -1,127 +1,14 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
-import { ExternalLink, Github } from "lucide-react";
-import Link from "next/link";
+import { ExternalLink, Github, LockKeyhole } from "lucide-react";
 import Image from "next/image";
+interface ProjectItem { title: string; challenge: string; solution: string; implementation: string; tools: string[]; repository: string; image: string; demo: string; }
+const isLink = (value: string) => value.startsWith("http");
 
-interface ProjectItem {
-  title: string;
-  challenge: string;
-  solution: string;
-  implementation: string;
-  tools: string[];
-  repository: string;
-  image: string;
-  demo: string;
+export function Projects({ projects }: { projects: ProjectItem[] }) {
+  return <section id="work" className="section border-b border-white/8"><div className="shell">
+    <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Systems designed<br />for real-world impact.</h2></div><p>A selection of AI products spanning learning analytics, financial intelligence, clean energy, service delivery, and workflow automation.</p></div>
+    <div className="mt-16 grid gap-6 lg:grid-cols-2">{projects.map((project, index) => <article key={project.title} className={`project-card ${index === 0 || index === 3 ? "lg:col-span-2" : ""}`}>
+      {!project.image.includes("placeholder") ? <div className="relative min-h-64 overflow-hidden bg-[#111613] lg:min-h-80"><Image src={project.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover opacity-75 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-90" /><div className="absolute inset-0 bg-gradient-to-t from-[#0d110f] via-transparent to-transparent" /></div> : <div className="project-visual min-h-48"><span>0{index + 1}</span><div className="orb" /></div>}
+      <div className="p-7 md:p-9"><p className="text-xs uppercase tracking-[.18em] text-[var(--gold)]">Case study · 0{index + 1}</p><h3 className="mt-4 max-w-2xl font-serif text-3xl leading-tight text-white md:text-4xl">{project.title}</h3><p className="mt-5 max-w-3xl text-[15px] leading-7 text-[var(--text-soft)] line-clamp-4">{project.solution}</p><div className="mt-7 flex flex-wrap gap-2">{project.tools.slice(0, 6).map((tool) => <span className="pill" key={tool}>{tool}</span>)}</div><div className="mt-8 flex flex-wrap gap-5 border-t border-white/8 pt-6 text-sm font-medium">{isLink(project.repository) ? <a className="project-link" href={project.repository} target="_blank" rel="noreferrer"><Github className="size-4" /> View source</a> : <span className="flex items-center gap-2 text-white/35"><LockKeyhole className="size-4" /> Private repository</span>}{isLink(project.demo) && <a className="project-link" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink className="size-4" /> Live project</a>}</div></div>
+    </article>)}</div>
+  </div></section>;
 }
-
-interface ProjectsProps {
-  projects: ProjectItem[];
-}
-
-export const Projects = ({ projects }: ProjectsProps) => {
-  return (
-    <section className="py-20 px-6 bg-muted/30">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Innovative solutions that demonstrate technical expertise and business impact
-          </p>
-        </div>
-        
-          <Carousel className="w-full max-w-full">
-            <CarouselContent >
-              {projects.map((project, index) => (
-              <CarouselItem key={index} >
-                <div className="p-1">
-                  <Card  className="hover:shadow-lg transition-shadow duration-300 overflow-hidden">
-                    <div className="aspect-video bg-muted flex  justify-center overflow-hidden">
-                      <Image 
-                        src={project.image} 
-                        alt={project.title}
-                        className="w-full h-full object-cover object-center"
-                        height={300}
-                        width={1500}
-                        // layout="fill"
-                        // objectFit="cover"
-                        // sizes="(max-width: 640px) 100vw, 50vw"
-                      />
-                    </div>
-                    
-                    <CardHeader>
-                      <CardTitle className="text-xl text-primary">
-                        {project.title}
-                      </CardTitle>
-                    </CardHeader>
-                    
-                    <CardContent className="space-y-6">
-                      <div>
-                        <h4 className="font-semibold mb-2 text-primary">Business Challenge</h4>
-                        <p className="text-foreground/80 text-justify">{project.challenge}</p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold mb-2 text-primary">Solution</h4>
-                        <p className="text-foreground/80 text-justify">{project.solution}</p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold mb-2 text-primary">Implementation Strategy</h4>
-                        <p className="text-foreground/80 text-justify">{project.implementation}</p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold mb-3 text-primary">Technologies Used</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {project.tools.map((tool, toolIndex) => (
-                            <Badge key={toolIndex} variant="secondary">
-                              {tool}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                      
-                      <div className="flex gap-4 pt-4">
-                        {project.repository === "Private Repository" ? "Private Repository" :
-                        <Link href={project.repository} target="_blank" rel="noopener noreferrer">
-                          <Button variant="outline" size="sm" className="gap-2">
-                            <Github className="w-4 h-4" />
-                            Source
-                          </Button>
-                        </Link>} 
-
-                        <Separator orientation="vertical" className="h-6" />
-
-                        {project.demo === "custom demo available upon request" ? "Custom Demo Available Upon Request" :
-                        <Link href={project.demo} target="_blank" rel="noopener noreferrer">
-                          <Button size="sm" className="gap-2">
-                            <ExternalLink className="w-4 h-4" />
-                            Demo
-                          </Button>
-                        </Link>}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-          ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
-      </div>
-    </section>
-  );
-};

@@ -1,6 +1,7 @@
 import { ArrowDown, Github, Linkedin, MapPin } from "lucide-react";
+import { ConversationDialog } from "@/components/conversation-dialog";
 
-interface HeroProps { data: { name: string; title: string; location: string; github: string; linkedin: string; heroDescription: string; }; }
+interface HeroProps { data: { name: string; title: string; location: string; phone: string; github: string; linkedin: string; heroDescription: string; }; }
 
 export function Hero({ data }: HeroProps) {
   return (
@@ -12,7 +13,10 @@ export function Hero({ data }: HeroProps) {
           <p className="eyebrow mb-7">AI engineering · Enterprise learning · Lagos</p>
           <h1 className="font-serif text-[clamp(4rem,10vw,8.5rem)] leading-[.82] tracking-[-.055em] text-white">Building intelligence<br /><span className="text-[var(--gold)]">with purpose.</span></h1>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-[var(--text-soft)] md:text-xl">{data.heroDescription}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-3"><a href="#work" className="button-primary">Explore selected work</a><a href="#contact" className="button-ghost">Start a conversation</a></div>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#work" className="button-primary">Explore selected work</a>
+            <ConversationDialog name={data.name} phone={data.phone} />
+          </div>
         </div>
         <aside className="border-l border-white/10 pl-7 lg:pb-2" aria-label="Profile details">
           <p className="text-sm uppercase tracking-[.18em] text-[var(--gold)]">Currently</p>

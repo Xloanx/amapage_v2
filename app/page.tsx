@@ -7,10 +7,18 @@ import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
-import { Download } from "lucide-react";
+import { Download, Menu } from "lucide-react";
 
 const navItems = ["Expertise", "Experience", "Work", "About"];
+const mobileMenuItem = "min-h-11 px-3 text-white focus:bg-white/10 focus:text-white";
 
 export default function Index() {
   const { data } = usePortfolioData();
@@ -20,12 +28,34 @@ export default function Index() {
         <nav className="shell flex h-18 items-center justify-between" aria-label="Main navigation">
           <a href="#top" className="group flex items-center gap-3" aria-label="Back to top">
             <span className="grid size-9 place-items-center rounded-full border border-[var(--gold)]/40 font-serif text-sm text-[var(--gold)] transition-colors group-hover:bg-[var(--gold)] group-hover:text-black">AO</span>
-            <span className="hidden text-sm font-semibold tracking-wide text-white sm:block">Abiodun Odukaye</span>
+            <span className="text-sm font-semibold tracking-wide text-white">Abiodun Odukaye</span>
           </a>
           <div className="hidden items-center gap-7 md:flex">
             {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} className="nav-link">{item}</a>)}
           </div>
-          <a href={data.personal.resume} target="_blank" rel="noreferrer" className="button-ghost px-4 py-2.5"><Download className="size-4" /><span className="hidden sm:inline">Résumé</span></a>
+          <a href={data.personal.resume} target="_blank" rel="noreferrer" className="button-ghost hidden px-4 py-2.5 md:inline-flex">
+            <Download className="size-4" aria-hidden="true" />
+            Résumé
+          </a>
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger className="icon-link size-11 md:hidden" aria-label="Navigation menu">
+              <Menu className="size-5" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={12} className="z-[60] w-56 border-white/15 bg-[#0d110f] md:hidden">
+              {navItems.map((item) => (
+                <DropdownMenuItem key={item} asChild className={mobileMenuItem}>
+                  <a href={`#${item.toLowerCase()}`}>{item}</a>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator className="bg-white/10" />
+              <DropdownMenuItem asChild className={mobileMenuItem}>
+                <a href={data.personal.resume} target="_blank" rel="noreferrer">
+                  <Download className="size-4 text-[var(--gold)]" aria-hidden="true" />
+                  Résumé
+                </a>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
       </header>
       <main id="top">

@@ -13,19 +13,19 @@
   "skills": [
     {
       "category": "AI & Machine Learning Solutions",
-      "items": ["CrewAI", "PyTorch", "Scikit-learn", "OpenAI GPT", "Hugging Face", "Computer Vision", "Natural Language Processing", "Deep Learning", "MLOps"]
+      "items": ["Python", "OpenAI API", "LangChain", "CrewAI", "Pinecone", "PyTorch"]
     },
     {
       "category": "Full Stack Development", 
-      "items": ["Next.js", "Node.js", "Python", "TypeScript", "Express.js", "FastAPI", "PostgreSQL", "MongoDB", "Docker", "AWS", "GCP"]
+      "items": ["TypeScript", "React / Next.js", "Node.js", "Python / FastAPI", "PostgreSQL / Prisma", "Docker"]
     },
     {
       "category": "Low Code/No Code Automation",
-      "items": ["Microsoft Power Platform", "n8n", "Make.com", "Bubble", "Retool", "Airtable", "Notion API", "UiPath", "Automation Anywhere"]
+      "items": ["n8n", "Make.com", "Microsoft Power Platform", "REST APIs", "Webhooks"]
     },
     {
       "category": "Training & Development Excellence",
-      "items": ["Instructional Design", "Learning Management Systems", "Training Needs Assessment", "Performance Evaluation", "Adult Learning Principles", "E-Learning Development", "Workshop Facilitation"]
+      "items": ["Instructional Design", "Learning Management Systems", "E-Learning Authoring", "Training Needs Assessment", "Workshop Facilitation", "Training Evaluation"]
     }
   ],
   "experience": [
@@ -35,7 +35,7 @@
       "position": "Training & Development Specialist",
       "duration": "2014 - Present",
       "type": "Full Time",
-      "tools": ["Microsoft Office Suite", "Learning Management Systems", "Training Evaluation Software", "Survey Tools", "Video Conferencing Platforms", "E-Learning Authoring Tools"],
+      "tools": ["Microsoft Office", "Survey & Assessment Tools", "Virtual Workshop Platforms", "Learning Management Systems", "E-Learning Authoring Tools", "Training Evaluation Software"],
       "responsibilities": [
         "Design and implement comprehensive training programs for diverse technical and leadership development",
         "Conduct training needs assessments across multiple organizational departments and skill levels",
@@ -51,7 +51,7 @@
       "position": "AI Fullstack Solutions Engineer",
       "duration": "2016 - Present",
       "type": "Freelance",
-      "tools": ["Python", "Javascript", "Next.js", "React", "TensorFlow", "Docker", "AWS", "PostgreSQL", "FastAPI", "Git", "Kubernetes", "CI/CD Pipelines"],
+      "tools": ["Next.js / React", "Python / FastAPI", "PostgreSQL", "TensorFlow", "Docker", "AWS", "JavaScript", "Git", "Kubernetes", "CI/CD Pipelines"],
       "responsibilities": [
         "Architect and develop enterprise-grade AI-powered applications that drive operational efficiency",
         "Implement machine learning models and algorithms to solve complex business challenges",

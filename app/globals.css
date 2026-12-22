@@ -56,4 +56,13 @@ a, button { transition: color .25s ease, border-color .25s ease, background-colo
 .contact-glow { position: absolute; right: -15rem; bottom: -20rem; width: 50rem; height: 50rem; border-radius: 50%; background: radial-gradient(circle, rgba(200,170,114,.12), transparent 68%); pointer-events: none; }
 
 @media (min-width: 768px) { .shell { width: min(100% - 4rem, 1240px); } .section-heading { grid-template-columns: 1.25fr .75fr; } }
+@keyframes hero-entrance {
+  from { opacity: .65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro { animation: hero-entrance 480ms ease-out both; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

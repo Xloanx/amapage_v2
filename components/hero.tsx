@@ -9,8 +9,8 @@ export function Hero({ data }: HeroProps) {
       <div className="hero-glow" aria-hidden="true" />
       <div className="absolute inset-y-0 right-[9%] hidden w-px bg-gradient-to-b from-transparent via-white/10 to-transparent lg:block" />
       <div className="shell relative grid w-full gap-14 py-20 lg:grid-cols-[1fr_320px] lg:items-end">
-        <div className="max-w-4xl">
-          <p className="eyebrow mb-7">AI engineering · Enterprise learning · Lagos</p>
+        <div className="hero-intro max-w-4xl">
+          <p className="eyebrow mb-7">AI engineering · Enterprise learning · {data.location}</p>
           <h1 className="font-serif text-[clamp(4rem,10vw,8.5rem)] leading-[.82] tracking-[-.055em] text-white">Building intelligence<br /><span className="text-[var(--gold)]">with purpose.</span></h1>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-[var(--text-soft)] md:text-xl">{data.heroDescription}</p>
           <div className="mt-10 flex flex-wrap items-center gap-3">

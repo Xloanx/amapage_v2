@@ -4,7 +4,7 @@ interface ProjectItem { title: string; challenge: string; solution: string; impl
 const isLink = (value: string) => value.startsWith("http");
 
 export function Projects({ projects }: { projects: ProjectItem[] }) {
-  return <section id="work" className="section border-b border-white/8"><div className="shell">
+  return <section id="work" className="section"><div className="shell">
     <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2>Systems designed<br />for real-world impact.</h2></div><p>A selection of AI products spanning learning analytics, financial intelligence, clean energy, service delivery, and workflow automation.</p></div>
     <div className="mt-16 grid gap-6 lg:grid-cols-2">{projects.map((project, index) => <article key={project.title} className={`project-card ${index === 0 || index === 3 ? "lg:col-span-2" : ""}`}>
       {!project.image.includes("placeholder") ? <div className="relative min-h-64 overflow-hidden bg-[#111613] lg:min-h-80"><Image src={project.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover opacity-75 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-90" /><div className="absolute inset-0 bg-gradient-to-t from-[#0d110f] via-transparent to-transparent" /></div> : <div className="project-visual min-h-48"><span>0{index + 1}</span><div className="orb" /></div>}

@@ -16,12 +16,31 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 import { Download, Menu } from "lucide-react";
+import { useEffect } from "react";
 
 const navItems = ["Expertise", "Experience", "Work", "About"];
 const mobileMenuItem = "min-h-11 px-3 text-white focus:bg-white/10 focus:text-white";
 
 export default function Index() {
   const { data } = usePortfolioData();
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("reveal-entered");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -48px 0px" });
+
+    document.querySelectorAll("#top .section-heading, #top .section article, #about h2, #contact h2")
+      .forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen overflow-hidden bg-background">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-[#080b0a]/80 backdrop-blur-xl">

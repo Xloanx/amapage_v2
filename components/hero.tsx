@@ -5,7 +5,7 @@ interface HeroProps { data: { name: string; title: string; location: string; pho
 
 export function Hero({ data }: HeroProps) {
   return (
-    <section className="relative flex min-h-[94svh] items-center overflow-hidden border-b border-white/8 pt-24">
+    <section className="relative flex min-h-[94svh] items-center overflow-hidden pt-24">
       <div className="hero-glow" aria-hidden="true" />
       <div className="absolute inset-y-0 right-[9%] hidden w-px bg-gradient-to-b from-transparent via-white/10 to-transparent lg:block" />
       <div className="shell relative grid w-full gap-14 py-20 lg:grid-cols-[1fr_320px] lg:items-end">
